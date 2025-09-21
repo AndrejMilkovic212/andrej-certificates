@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Andrej Milković - Certificates</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #2c3e50, #4a6491);
+            color: white;
+            text-align: center;
+            padding: 3rem 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        header p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+        
+        .filter-btn {
+            background-color: #fff;
+            border: 2px solid #4a6491;
+            color: #4a6491;
+            padding: 8px 16px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .filter-btn:hover, .filter-btn.active {
+            background-color: #4a6491;
+            color: white;
+        }
+        
+        .certificates-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .certificate-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .certificate-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .certificate-header {
+            background: linear-gradient(135deg, #4a6491, #2c3e50);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .certificate-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .certificate-content {
+            padding: 20px;
+        }
+        
+        .certificate-title {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+        
+        .certificate-issuer {
+            color: #4a6491;
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: block;
+        }
+        
+        .certificate-date {
+            color: #7f8c8d;
+            margin-bottom: 15px;
+            display: block;
+        }
+        
+        .certificate-description {
+            margin-bottom: 20px;
+            color: #34495e;
+        }
+        
+        .skills-list {
+            margin-top: 15px;
+            padding-left: 20px;
+            color: #34495e;
+        }
+        
+        .skills-list li {
+            margin-bottom: 5px;
+        }
+        
+        .certificate-link {
+            display: inline-block;
+            background-color: #4a6491;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+            margin-top: 10px;
+        }
+        
+        .certificate-link:hover {
+            background-color: #2c3e50;
+        }
+        
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 50px;
+        }
+        
+        @media (max-width: 768px) {
+            .certificates-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            header h1 {
+                font-size: 2rem;
+            }
+            
+            header p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Andrej Milković</h1>
+        <p>My professional certificates and the skills I've acquired through various programs and courses</p>
+    </header>
+    
+    <div class="container">
+        <div class="filter-buttons">
+            <button class="filter-btn active" data-filter="all">All Certificates</button>
+            <button class="filter-btn" data-filter="cloud">Cloud & Cybersecurity</button>
+            <button class="filter-btn" data-filter="ml">Machine Learning</button>
+            <button class="filter-btn" data-filter="web">Web Development</button>
+            <button class="filter-btn" data-filter="robotics">Robotics</button>
+        </div>
+        
+        <div class="certificates-grid">
+            <!-- AWS Certificate -->
+            <div class="certificate-card" data-category="cloud">
+                <div class="certificate-header">
+                    <div class="certificate-icon">
+                        <i class="fab fa-aws"></i>
+                    </div>
+                    <h2 class="certificate-title">AWS Academy Graduate – Cloud Foundations</h2>
+                </div>
+                <div class="certificate-content">
+                    <span class="certificate-issuer">AWS Academy</span>
+                    <span class="certificate-date">2025</span>
+                    <p class="certificate-description">
+                        This certificate validates foundational knowledge of AWS cloud services and cloud security concepts.
+                    </p>
+                    <h3>Skills Acquired:</h3>
+                    <ul class="skills-list">
+                        <li>AWS cloud infrastructure fundamentals</li>
+                        <li>Cloud security best practices</li>
+                        <li>Cloud computing concepts and deployment models</li>
+                        <li>Core AWS services and their use cases</li>
+                        <li>Cloud architecture principles</li>
+                    </ul>
+                    <a href="https://www.credly.com/badges/4c40e13a-639a-482e-affa-43c863b97850/linked_in?t=t2w9ea" target="_blank" class="certificate-link">View Certificate</a>
+                </div>
+            </div>
+            
+            <!-- Machine Learning Certificate -->
+            <div class="certificate-card" data-category="ml">
+                <div class="certificate-header">
+                    <div class="certificate-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h2 class="certificate-title">Machine Learning with Python</h2>
+                </div>
+                <div class="certificate-content">
+                    <span class="certificate-issuer">freeCodeCamp</span>
+                    <span class="certificate-date">2025</span>
+                    <p class="certificate-description">
+                        This certification demonstrates proficiency in machine learning algorithms and their implementation using Python.
+                    </p>
+                    <h3>Skills Acquired:</h3>
+                    <ul class="skills-list">
+                        <li>Python programming for data science</li>
+                        <li>Machine learning algorithms (supervised and unsupervised)</li>
+                        <li>Data preprocessing and visualization</li>
+                        <li>Neural networks and deep learning fundamentals</li>
+                        <li>Model evaluation and optimization</li>
+                    </ul>
+                    <a href="https://www.freecodecamp.org/certification/andrejmilkovic/machine-learning-with-python-v7" target="_blank" class="certificate-link">View Certificate</a>
+                </div>
+            </div>
+            
+            <!-- Robotics Certificate -->
+            <div class="certificate-card" data-category="robotics">
+                <div class="certificate-header">
+                    <div class="certificate-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h2 class="certificate-title">Robotics Programming (CS410)</h2>
+                </div>
+                <div class="certificate-content">
+                    <span class="certificate-issuer">Saylor Academy</span>
+                    <span class="certificate-date">2025</span>
+                    <p class="certificate-description">
+                        This certificate represents completion of a comprehensive course in robotics programming and automation systems.
+                    </p>
+                    <h3>Skills Acquired:</h3>
+                    <ul class="skills-list">
+                        <li>Robotics systems architecture</li>
+                        <li>Programming robotic movements and sensors</li>
+                        <li>Automation algorithms</li>
+                        <li>Path planning and navigation</li>
+                        <li>Integration of hardware and software in robotics</li>
+                    </ul>
+                    <a href="https://learn.saylor.org/pluginfile.php/1/tool_certificate/issues/1758144501/6629700398AM.pdf" target="_blank" class="certificate-link">View Certificate</a>
+                </div>
+            </div>
+            
+            <!-- Responsive Web Design Certificate -->
+            <div class="certificate-card" data-category="web">
+                <div class="certificate-header">
+                    <div class="certificate-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h2 class="certificate-title">Responsive Web Design</h2>
+                </div>
+                <div class="certificate-content">
+                    <span class="certificate-issuer">freeCodeCamp</span>
+                    <span class="certificate-date">2025</span>
+                    <p class="certificate-description">
+                        This certification demonstrates skills in creating websites that work seamlessly across various devices and screen sizes.
+                    </p>
+                    <h3>Skills Acquired:</h3>
+                    <ul class="skills-list">
+                        <li>HTML5 and semantic markup</li>
+                        <li>CSS3 and advanced styling techniques</li>
+                        <li>Flexbox and CSS Grid layouts</li>
+                        <li>Responsive design principles</li>
+                        <li>Accessibility best practices</li>
+                    </ul>
+                    <a href="https://www.freecodecamp.org/certification/andrejmilkovic/responsive-web-design" target="_blank" class="certificate-link">View Certificate</a>
+                </div>
+            </div>
+            
+            <!-- Frontend Development Libraries Certificate -->
+            <div class="certificate-card" data-category="web">
+                <div class="certificate-header">
+                    <div class="certificate-icon">
+                        <i class="fab fa-react"></i>
+                    </div>
+                    <h2 class="certificate-title">Frontend Development Libraries</h2>
+                </div>
+                <div class="certificate-content">
+                    <span class="certificate-issuer">freeCodeCamp</span>
+                    <span class="certificate-date">2025</span>
+                    <p class="certificate-description">
+                        This certification validates proficiency in modern frontend libraries and frameworks for building interactive user interfaces.
+                    </p>
+                    <h3>Skills Acquired:</h3>
+                    <ul class="skills-list">
+                        <li>React.js and component-based architecture</li>
+                        <li>Redux for state management</li>
+                        <li>Bootstrap for rapid UI development</li>
+                        <li>SASS for advanced CSS preprocessing</li>
+                        <li>jQuery for DOM manipulation</li>
+                    </ul>
+                    <a href="https://www.freecodecamp.org/certification/andrejmilkovic/front-end-development-libraries" target="_blank" class="certificate-link">View Certificate</a>
+                </div>
+            </div>
+            
+            <!-- JavaScript Algorithms Certificate -->
+            <div class="certificate-card" data-category="web">
+                <div class="certificate-header">
+                    <div class="certificate-icon">
+                        <i class="fab fa-js-square"></i>
+                    </div>
+                    <h2 class="certificate-title">JavaScript Algorithms & Data Structures</h2>
+                </div>
+                <div class="certificate-content">
+                    <span class="certificate-issuer">freeCodeCamp</span>
+                    <span class="certificate-date">2025</span>
+                    <p class="certificate-description">
+                        This certification demonstrates mastery of JavaScript fundamentals, algorithms, and data structures.
+                    </p>
+                    <h3>Skills Acquired:</h3>
+                    <ul class="skills-list">
+                        <li>JavaScript programming fundamentals</li>
+                        <li>Data structures (arrays, objects, maps, sets)</li>
+                        <li>Algorithm design and implementation</li>
+                        <li>Problem-solving with JavaScript</li>
+                        <li>Time and space complexity analysis</li>
+                    </ul>
+                    <a href="https://www.freecodecamp.org/certification/andrejmilkovic/javascript-algorithms-and-data-structures-v8" target="_blank" class="certificate-link">View Certificate</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <p>&copy; Andrej Milković</p>
+    </footer>
+
+    <script>
+        // Filter functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const certificateCards = document.querySelectorAll('.certificate-card');
+            
+            filterButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    // Remove active class from all buttons
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    
+                    // Add active class to clicked button
+                    button.classList.add('active');
+                    
+                    const filterValue = button.getAttribute('data-filter');
+                    
+                    certificateCards.forEach(card => {
+                        if (filterValue === 'all' || card.getAttribute('data-category') === filterValue) {
+                            card.style.display = 'block';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
